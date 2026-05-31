@@ -12,13 +12,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.dto.CreateUserRequest;
 import com.example.demo.dto.UserDto;
+import com.example.demo.entities.User;
+import com.example.demo.services.UserService;
 
 @RestController
 @RequestMapping("/users")
 public class UserController {
+  private final UserService userService;
+
+  public UserController(UserService userService) {
+    this.userService = userService;
+  }
+
   @GetMapping()
-  public String getUser(@RequestParam Long id) {
-    return "User id = " + id;
+  public User getUser(@RequestParam Long id) {
+    return userService.getUser(id);
   }
 
   @GetMapping("/{id}")
@@ -32,8 +40,8 @@ public class UserController {
   }
 
   @PostMapping()
-  public String createUser(@RequestBody CreateUserRequest request) {
-    return "Created " + request.getName() + "\n";
+  public User createUser(@RequestBody CreateUserRequest request) {
+    return userService.createUser(request.getName());
   }
 
   @PostMapping("/status")

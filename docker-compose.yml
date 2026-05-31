@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18.1-alpine
+    container_name: db
+    restart: unless-stopped
+    volumes:
+      - java-db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=java
+
+volumes:
+  java-db:
